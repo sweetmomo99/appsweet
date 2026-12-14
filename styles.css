@@ -1,0 +1,29 @@
+/* Awning stripe pattern inspired by Sweetmomo IG header */
+.awning-stripes {
+  background: repeating-linear-gradient(
+    90deg,
+    #4678A8 0px,
+    #4678A8 18px,
+    #FBE98A 18px,
+    #FBE98A 30px
+  );
+}
+
+/* Scalloped / receipt edge */
+.receipt-edge-top {
+  background-image: radial-gradient(circle at 8px 0, transparent 6px, #FBE98A 6.5px);
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+  height: 10px;
+}
+
+.receipt-edge-bottom {
+  background-image: radial-gradient(circle at 8px 10px, transparent 6px, #FBE98A 6.5px);
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+  height: 10px;
+}
+
+.card-shadow {
+  box-shadow: 0 6px 0 rgba(70, 120, 168, 0.14);
+}

@@ -1,0 +1,389 @@
+// Ganti dengan nomor WhatsApp admin Sweetmomo (format 628xxx tanpa + atau spasi)
+const ADMIN_WA_NUMBER = '6282233364890';
+const COOLDOWN_SECONDS = 240;
+const COOLDOWN_KEY = 'sweetmomo_last_order_at';
+const THEME_KEY = 'sweetmomo_theme';
+
+// Sample menu based on Sweetmomo IG screenshot (prices are placeholder)
+const PRODUCTS = [
+  {
+    id: 'monster-cookie',
+    name: 'Monster Cookie',
+    category: 'cookies',
+    price: 22000,
+    badge: 'Best Seller',
+    desc: 'Soft cookie biru ikonik dengan choco chips & isian lumer.',
+    color: 'bg-[#2C6B9E]'
+  },
+  {
+    id: 'og-walnut-gf',
+    name: 'OG Walnut Gluten Free',
+    category: 'cookies',
+    price: 25000,
+    badge: 'Gluten Free',
+    desc: 'Klasik golden cookie dengan topping walnut panggang renyah.',
+    color: 'bg-[#C49A5B]'
+  },
+  {
+    id: 'oreo-smores',
+    name: "Oreo S'mores",
+    category: 'cookies',
+    price: 24000,
+    badge: 'Favorit',
+    desc: 'Perpaduan remahan Oreo dan marshmallow panggang lembut.',
+    color: 'bg-[#D8C39E]'
+  },
+  {
+    id: 'day-night',
+    name: 'Day & Night Cookie',
+    category: 'cookies',
+    price: 24000,
+    badge: 'New',
+    desc: 'Dua rasa dalam satu cookie: dark cocoa & vanilla choco chip.',
+    color: 'bg-gradient-to-r from-[#3D2B24] to-[#E3C58E]'
+  },
+  {
+    id: 'susu-kurma',
+    name: 'Susu Kurma 500 ml',
+    category: 'drinks',
+    price: 35000,
+    badge: '500 ml',
+    desc: 'Susu segar creamy dengan manis alami kurma pilihan.',
+    color: 'bg-[#E5D3BD]'
+  },
+  {
+    id: 'sweet-bite-choco',
+    name: 'Sweet Bite — Choco',
+    category: 'bite',
+    price: 18000,
+    badge: 'Snack Pack',
+    desc: 'Bite-sized choco cookies praktis untuk ngemil.',
+    color: 'bg-[#4E3529]'
+  },
+  {
+    id: 'sweet-bite-matcha',
+    name: 'Sweet Bite — Matcha',
+    category: 'bite',
+    price: 19000,
+    badge: 'Snack Pack',
+    desc: 'Bite-sized cookies dengan aroma matcha yang lembut.',
+    color: 'bg-[#7BA05B]'
+  },
+  {
+    id: 'sweet-bite-crackers',
+    name: 'Sweet Bite — Crackers',
+    category: 'bite',
+    price: 19000,
+    badge: 'Snack Pack',
+    desc: 'Tekstur renyah gurih-manis dengan crackers.',
+    color: 'bg-[#D9A760]'
+  }
+];
+
+const cart = {};
+let activeCategory = 'all';
+let cooldownTimer = null;
+
+function formatRp(num) {
+  return 'Rp ' + num.toLocaleString('id-ID');
+}
+
+function createEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function createProductCard(p) {
+  const qty = cart[p.id] || 0;
+
+  const card = createEl(
+    'div',
+    'bg-white dark:bg-[#231C17] rounded-2xl border-2 border-momo-blue/15 dark:border-white/10 p-4 flex flex-col justify-between card-shadow'
+  );
+
+  // Top section
+  const top = createEl('div');
+  const headerRow = createEl('div', 'flex items-start justify-between gap-2 mb-3');
+  const avatar = createEl('div', `w-14 h-14 rounded-full ${p.color} border-2 border-momo-blue/20 shrink-0 shadow-inner`);
+  const badge = createEl('span', 'bg-momo-yellow text-momo-blueDark text-[11px] font-bold px-2.5 py-1 rounded-full', p.badge);
+  headerRow.append(avatar, badge);
+
+  const title = createEl('h3', 'font-display font-bold text-lg text-momo-choco dark:text-[#F5EFE6] leading-snug', p.name);
+  const desc = createEl('p', 'text-xs text-momo-muted dark:text-[#B8ACA3] mt-1 leading-relaxed', p.desc);
+  top.append(headerRow, title, desc);
+
+  // Bottom section
+  const bottom = createEl('div', 'flex items-center justify-between mt-4 pt-3 border-t border-momo-blue/10 dark:border-white/10');
+  const price = createEl('span', 'font-bold text-momo-blue dark:text-momo-yellow text-sm', formatRp(p.price));
+  bottom.appendChild(price);
+
+  if (qty === 0) {
+    const addBtn = createEl(
+      'button',
+      'bg-momo-blue hover:bg-momo-blueDark text-white text-xs font-bold px-3.5 py-2 rounded-full transition',
+      '+ Tambah'
+    );
+    addBtn.type = 'button';
+    addBtn.addEventListener('click', () => updateQty(p.id, 1));
+    bottom.appendChild(addBtn);
+  } else {
+    const stepper = createEl('div', 'flex items-center gap-2 bg-momo-blueSoft dark:bg-momo-blue/30 rounded-full px-2 py-1');
+
+    const minusBtn = createEl('button', 'w-6 h-6 rounded-full bg-white dark:bg-[#191411] text-momo-blue dark:text-momo-yellow font-bold text-sm leading-none', '-');
+    minusBtn.type = 'button';
+    minusBtn.addEventListener('click', () => updateQty(p.id, -1));
+
+    const qtyText = createEl('span', 'font-bold text-xs w-4 text-center', String(qty));
+
+    const plusBtn = createEl('button', 'w-6 h-6 rounded-full bg-momo-blue text-white font-bold text-sm leading-none', '+');
+    plusBtn.type = 'button';
+    plusBtn.addEventListener('click', () => updateQty(p.id, 1));
+
+    stepper.append(minusBtn, qtyText, plusBtn);
+    bottom.appendChild(stepper);
+  }
+
+  card.append(top, bottom);
+  return card;
+}
+
+function renderProducts() {
+  const grid = document.getElementById('product-grid');
+  const filtered = activeCategory === 'all'
+    ? PRODUCTS
+    : PRODUCTS.filter(p => p.category === activeCategory);
+
+  const fragment = document.createDocumentFragment();
+  filtered.forEach(p => fragment.appendChild(createProductCard(p)));
+  grid.replaceChildren(fragment);
+}
+
+function updateQty(id, delta) {
+  cart[id] = Math.max(0, (cart[id] || 0) + delta);
+  if (cart[id] === 0) delete cart[id];
+  renderProducts();
+  updateCartUI();
+}
+
+function getCartSummary() {
+  let totalQty = 0;
+  let totalPrice = 0;
+  const items = [];
+  for (const [id, qty] of Object.entries(cart)) {
+    const prod = PRODUCTS.find(p => p.id === id);
+    if (prod && qty > 0) {
+      totalQty += qty;
+      totalPrice += prod.price * qty;
+      items.push({ ...prod, qty, subtotal: prod.price * qty });
+    }
+  }
+  return { totalQty, totalPrice, items };
+}
+
+function updateCartUI() {
+  const { totalQty, totalPrice, items } = getCartSummary();
+  document.getElementById('nav-cart-count').textContent = String(totalQty);
+  document.getElementById('bar-qty').textContent = String(totalQty);
+  document.getElementById('bar-total').textContent = formatRp(totalPrice);
+
+  const bar = document.getElementById('floating-cart');
+  if (totalQty > 0) {
+    bar.classList.remove('translate-y-24', 'opacity-0');
+  } else {
+    bar.classList.add('translate-y-24', 'opacity-0');
+  }
+
+  const receiptEl = document.getElementById('receipt-items');
+  const fragment = document.createDocumentFragment();
+
+  if (items.length === 0) {
+    fragment.appendChild(createEl('div', 'text-center text-momo-muted py-2', 'Keranjang masih kosong.'));
+  } else {
+    items.forEach(i => {
+      const row = createEl('div', 'flex justify-between items-center gap-2');
+      row.append(
+        createEl('span', '', `${i.qty}x ${i.name}`),
+        createEl('span', 'font-semibold', formatRp(i.subtotal))
+      );
+      fragment.appendChild(row);
+    });
+  }
+
+  receiptEl.replaceChildren(fragment);
+  document.getElementById('receipt-total').textContent = formatRp(totalPrice);
+}
+
+function getRemainingCooldown() {
+  const last = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
+  if (!last) return 0;
+  const elapsed = Math.floor((Date.now() - last) / 1000);
+  return Math.max(0, COOLDOWN_SECONDS - elapsed);
+}
+
+function formatDuration(totalSeconds) {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = totalSeconds % 60;
+  if (mins > 0 && secs > 0) return `${mins} menit ${secs} detik`;
+  if (mins > 0) return `${mins} menit`;
+  return `${secs} detik`;
+}
+
+function updateCooldownUI() {
+  const btn = document.getElementById('submit-wa-btn');
+  const remaining = getRemainingCooldown();
+  if (remaining > 0) {
+    btn.disabled = true;
+    btn.querySelector('span').textContent = `Order terkirim — tunggu ${formatDuration(remaining)}`;
+  } else {
+    btn.disabled = false;
+    btn.querySelector('span').textContent = 'Kirim Order via WhatsApp';
+    if (cooldownTimer) {
+      clearInterval(cooldownTimer);
+      cooldownTimer = null;
+    }
+  }
+}
+
+function startCooldown() {
+  localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+  updateCooldownUI();
+  if (cooldownTimer) clearInterval(cooldownTimer);
+  cooldownTimer = setInterval(updateCooldownUI, 1000);
+}
+
+function showFormError(msg) {
+  const el = document.getElementById('form-error');
+  if (!msg) {
+    el.classList.add('hidden');
+    el.textContent = '';
+    return;
+  }
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+
+function openCheckout() {
+  updateCartUI();
+  showFormError('');
+  document.getElementById('preview-box').classList.add('hidden');
+  updateCooldownUI();
+  if (getRemainingCooldown() > 0 && !cooldownTimer) {
+    cooldownTimer = setInterval(updateCooldownUI, 1000);
+  }
+  const modal = document.getElementById('checkout-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeCheckout() {
+  const modal = document.getElementById('checkout-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function submitOrder() {
+  showFormError('');
+
+  // 1. Honeypot check (bot trap)
+  if (document.getElementById('cust-hp').value.trim() !== '') {
+    return;
+  }
+
+  // 2. Cooldown check
+  const remaining = getRemainingCooldown();
+  if (remaining > 0) {
+    showFormError(`Kamu baru saja mengirim order. Tunggu ${formatDuration(remaining)} lagi ya.`);
+    return;
+  }
+
+  // 3. Cart & input validation
+  const { totalQty, totalPrice, items } = getCartSummary();
+  if (totalQty === 0) {
+    showFormError('Pilih minimal 1 menu dulu ya!');
+    return;
+  }
+
+  const name = document.getElementById('cust-name').value.trim();
+  const rawWa = document.getElementById('cust-wa').value.trim();
+  const digitsWa = rawWa.replace(/[^0-9]/g, '');
+  const delivery = document.getElementById('cust-delivery').value;
+  const address = document.getElementById('cust-address').value.trim() || '-';
+
+  if (name.length < 2) {
+    showFormError('Isi nama penerima minimal 2 huruf ya.');
+    return;
+  }
+  if (!/^(08|628)[0-9]{8,12}$/.test(digitsWa)) {
+    showFormError('Format No. WhatsApp tidak valid (contoh: 081234567890).');
+    return;
+  }
+
+  const itemLines = items.map(i => `- ${i.qty}x ${i.name} (${formatRp(i.subtotal)})`).join('\n');
+  const message =
+`HALO SWEET MOMO!
+ORDER BARU:
+${itemLines}
+
+Estimasi Total: ${formatRp(totalPrice)} (belum ongkir)
+------------------
+Nama: ${name}
+No. WA: ${rawWa}
+Pengiriman: ${delivery}
+Alamat/Catatan: ${address}
+(Menunggu konfirmasi admin untuk total akhir & pembayaran)`;
+
+  const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  const previewBox = document.getElementById('preview-box');
+  const previewTitle = document.getElementById('preview-title');
+  const previewText = document.getElementById('preview-text');
+  const waLink = document.getElementById('wa-direct-link');
+
+  previewTitle.textContent = 'Pesan Order Siap Dikirim ke WhatsApp Admin:';
+  previewText.textContent = message;
+  waLink.href = waUrl;
+  previewBox.classList.remove('hidden');
+
+  startCooldown();
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
+}
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+  document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+}
+
+function toggleTheme() {
+  const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+}
+
+// Event bindings
+document.querySelectorAll('.cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cat-btn').forEach(b => {
+      b.classList.remove('bg-momo-blue', 'text-white');
+      b.classList.add('bg-white', 'dark:bg-[#231C17]', 'text-momo-choco', 'dark:text-[#F5EFE6]', 'border', 'border-momo-blue/25', 'dark:border-white/15');
+    });
+    btn.classList.add('bg-momo-blue', 'text-white');
+    btn.classList.remove('bg-white', 'dark:bg-[#231C17]', 'text-momo-choco', 'dark:text-[#F5EFE6]', 'border', 'border-momo-blue/25', 'dark:border-white/15');
+    activeCategory = btn.dataset.cat;
+    renderProducts();
+  });
+});
+
+document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+document.getElementById('nav-cart-btn').addEventListener('click', openCheckout);
+document.getElementById('bar-cart-btn').addEventListener('click', openCheckout);
+document.getElementById('close-modal-btn').addEventListener('click', closeCheckout);
+document.getElementById('submit-wa-btn').addEventListener('click', submitOrder);
+
+// Initialize
+applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+renderProducts();
+updateCartUI();
