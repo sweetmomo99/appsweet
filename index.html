@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweetmomo — Soft Cookies &amp; Susu Kurma</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            momo: {
+              yellow: '#FBE98A',
+              yellowLight: '#FEF6C7',
+              blue: '#4678A8',
+              blueDark: '#335C85',
+              blueSoft: '#DCEAF7',
+              cream: '#FAF7F0',
+              choco: '#2E231D',
+              muted: '#6E625B',
+            }
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F0;
+      color: #2E231D;
+    }
+    /* Awning stripe pattern inspired by Sweetmomo IG header */
+    .awning-stripes {
+      background: repeating-linear-gradient(
+        90deg,
+        #4678A8 0px,
+        #4678A8 18px,
+        #FBE98A 18px,
+        #FBE98A 30px
+      );
+    }
+    /* Scalloped / receipt edge */
+    .receipt-edge-top {
+      background-image: radial-gradient(circle at 8px 0, transparent 6px, #FBE98A 6.5px);
+      background-size: 16px 10px;
+      background-repeat: repeat-x;
+      height: 10px;
+    }
+    .receipt-edge-bottom {
+      background-image: radial-gradient(circle at 8px 10px, transparent 6px, #FBE98A 6.5px);
+      background-size: 16px 10px;
+      background-repeat: repeat-x;
+      height: 10px;
+    }
+    .card-shadow {
+      box-shadow: 0 6px 0 rgba(70, 120, 168, 0.14);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased pb-28">
+
+  <!-- Top Awning Bar -->
+  <div class="bg-momo-blue text-white">
+    <div class="max-w-4xl mx-auto px-4 py-2 text-center text-xs sm:text-sm font-medium tracking-wide">
+      Open Order Harian &bull; Freshly Baked Soft Cookies &amp; Susu Kurma 500 ml
+    </div>
+    <div class="awning-stripes h-3 w-full"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-momo-cream/90 backdrop-blur border-b border-momo-blue/15">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-momo-yellow border-2 border-momo-blue text-momo-blue font-display font-bold text-lg">
+          sm
+        </span>
+        <span class="font-display font-bold text-2xl text-momo-blue tracking-tight">sweet momo</span>
+      </a>
+      <nav class="hidden sm:flex items-center gap-6 text-sm font-semibold text-momo-choco/80">
+        <a href="#profil" class="hover:text-momo-blue transition">Profil</a>
+        <a href="#menu" class="hover:text-momo-blue transition">Menu</a>
+        <a href="#cara-order" class="hover:text-momo-blue transition">Cara Order</a>
+        <a href="#kontak" class="hover:text-momo-blue transition">Kontak</a>
+      </nav>
+      <button onclick="openCheckout()" class="relative inline-flex items-center gap-2 bg-momo-blue hover:bg-momo-blueDark text-white font-semibold text-sm px-4 py-2 rounded-full transition shadow-sm">
+        <span>Keranjang</span>
+        <span id="nav-cart-count" class="bg-momo-yellow text-momo-choco text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-4xl mx-auto px-4 pt-8 pb-10">
+    <div class="bg-momo-yellow rounded-3xl border-2 border-momo-blue p-6 sm:p-10 card-shadow grid sm:grid-cols-12 gap-6 items-center relative overflow-hidden">
+      <div class="sm:col-span-7 space-y-4 relative z-10">
+        <span class="inline-block bg-momo-blueSoft text-momo-blueDark font-semibold text-xs px-3 py-1 rounded-full border border-momo-blue/20">
+          Homemade Soft Cookies &amp; Fresh Drinks
+        </span>
+        <h1 class="font-display font-bold text-3xl sm:text-5xl text-momo-blue leading-tight">
+          Cookie Flavors &amp; Susu Kurma Favoritmu.
+        </h1>
+        <p class="text-momo-choco/85 text-sm sm:text-base leading-relaxed">
+          Dipanggang fresh setiap hari dengan bahan pilihan—ada varian <strong>Gluten Free</strong> juga! Pilih menu di bawah, lalu kirim order langsung ke admin via WhatsApp atau Telegram.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#menu" class="bg-momo-blue hover:bg-momo-blueDark text-white font-semibold px-6 py-3 rounded-full text-sm transition shadow">
+            Pilih Menu Sekarang
+          </a>
+          <a href="#cara-order" class="bg-white hover:bg-momo-cream text-momo-blue border-2 border-momo-blue font-semibold px-5 py-3 rounded-full text-sm transition">
+            Cara Order
+          </a>
+        </div>
+      </div>
+
+      <!-- Visual Highlight Card (Mini Receipt Preview) -->
+      <div class="sm:col-span-5 flex justify-center">
+        <div class="w-60 rotate-2 hover:rotate-0 transition duration-300">
+          <div class="receipt-edge-top"></div>
+          <div class="bg-momo-yellowLight px-5 py-4 border-x-2 border-momo-blue/20 font-mono text-xs text-momo-choco space-y-2 shadow-lg">
+            <div class="text-center font-display text-momo-blue font-bold text-sm leading-tight">
+              THANKYOU<br/>FOR ORDER!
+            </div>
+            <div class="border-t border-dashed border-momo-blue/40 pt-2 flex justify-between font-semibold text-[11px] text-momo-blue">
+              <span>qty</span>
+              <span>sweet bite</span>
+            </div>
+            <div class="space-y-1 text-[11px]">
+              <div class="flex justify-between"><span>2</span><span>choco</span></div>
+              <div class="flex justify-between"><span>2</span><span>matcha</span></div>
+              <div class="flex justify-between"><span>1</span><span>crackers</span></div>
+            </div>
+            <div class="border-t border-dashed border-momo-blue/40 pt-2 flex justify-between font-bold text-momo-blue">
+              <span>total</span>
+              <span>93K</span>
+            </div>
+            <div class="text-center font-display font-bold text-momo-blue text-sm pt-1">
+              sweet momo
+            </div>
+          </div>
+          <div class="receipt-edge-bottom"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profil Bisnis Section -->
+  <section id="profil" class="max-w-4xl mx-auto px-4 pb-8">
+    <div class="bg-white rounded-3xl border-2 border-momo-blue/20 p-6 sm:p-8 grid sm:grid-cols-12 gap-6 items-center">
+      <div class="sm:col-span-7 space-y-3">
+        <span class="inline-block bg-momo-yellow text-momo-blueDark font-bold text-xs px-3 py-1 rounded-full">
+          Tentang Sweetmomo
+        </span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-momo-blue">
+          Baked with Love, Manisnya Pas di Setiap Gigitan.
+        </h2>
+        <p class="text-sm text-momo-muted leading-relaxed">
+          <strong>Sweetmomo</strong> adalah bisnis rumahan yang menghadirkan aneka <em>soft cookies</em>, <em>sweet bite</em>, dan minuman segar <strong>Susu Kurma 500 ml</strong>. Semua dibuat <em>fresh</em> sesuai pesanan dengan bahan pilihan—termasuk varian <strong>Gluten Free</strong> yang ramah untuk dinikmati siapa saja.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1 text-xs font-semibold text-momo-blueDark">
+          <span class="bg-momo-blueSoft px-3 py-1.5 rounded-full">Freshly Baked Daily</span>
+          <span class="bg-momo-blueSoft px-3 py-1.5 rounded-full">Tersedia Varian Gluten Free</span>
+          <span class="bg-momo-blueSoft px-3 py-1.5 rounded-full">Cocok untuk Hampers &amp; Acara</span>
+        </div>
+      </div>
+      <div class="sm:col-span-5 bg-momo-cream rounded-2xl border border-momo-blue/15 p-5 space-y-3 text-xs">
+        <div class="font-display font-bold text-base text-momo-blue">Info Singkat</div>
+        <div class="space-y-2 text-momo-choco/85">
+          <div class="flex justify-between gap-2 border-b border-momo-blue/10 pb-1.5">
+            <span class="text-momo-muted">Jam Order</span>
+            <span class="font-semibold text-right">Setiap Hari, 09.00 - 17.00</span>
+          </div>
+          <div class="flex justify-between gap-2 border-b border-momo-blue/10 pb-1.5">
+            <span class="text-momo-muted">Sistem Order</span>
+            <span class="font-semibold text-right">Made by Order / Ready Harian</span>
+          </div>
+          <div class="flex justify-between gap-2 border-b border-momo-blue/10 pb-1.5">
+            <span class="text-momo-muted">Pengiriman</span>
+            <span class="font-semibold text-right">Pickup / Kurir Instan</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-momo-muted">Instagram</span>
+            <a href="#kontak" class="font-semibold text-momo-blue underline">@sweetmomo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="max-w-4xl mx-auto px-4 py-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-momo-blue">Menu Sweetmomo</h2>
+        <p class="text-sm text-momo-muted">Klik <strong>+ Tambah</strong> untuk memasukkan ke keranjang order.</p>
+      </div>
+      <!-- Category Filter -->
+      <div class="flex flex-wrap gap-2" id="category-tabs">
+        <button data-cat="all" class="cat-btn active bg-momo-blue text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">Semua</button>
+        <button data-cat="cookies" class="cat-btn bg-white text-momo-choco border border-momo-blue/25 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">Soft Cookies</button>
+        <button data-cat="bite" class="cat-btn bg-white text-momo-choco border border-momo-blue/25 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">Sweet Bite</button>
+        <button data-cat="drinks" class="cat-btn bg-white text-momo-choco border border-momo-blue/25 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">Drinks</button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- Cara Order Section -->
+  <section id="cara-order" class="max-w-4xl mx-auto px-4 py-10">
+    <div class="bg-white rounded-3xl border-2 border-momo-blue/20 p-6 sm:p-8">
+      <h2 class="font-display font-bold text-2xl text-momo-blue mb-5">Cara Order (Konfirmasi Manual Admin)</h2>
+      <div class="grid sm:grid-cols-3 gap-4 text-sm">
+        <div class="bg-momo-cream rounded-2xl p-4 border border-momo-blue/10">
+          <div class="w-8 h-8 rounded-full bg-momo-yellow text-momo-blue font-display font-bold flex items-center justify-center mb-2">1</div>
+          <h3 class="font-bold mb-1">Pilih Menu</h3>
+          <p class="text-momo-muted text-xs leading-relaxed">Tambahkan varian cookies, sweet bite, atau susu kurma ke keranjang sesuai jumlah yang diinginkan.</p>
+        </div>
+        <div class="bg-momo-cream rounded-2xl p-4 border border-momo-blue/10">
+          <div class="w-8 h-8 rounded-full bg-momo-yellow text-momo-blue font-display font-bold flex items-center justify-center mb-2">2</div>
+          <h3 class="font-bold mb-1">Kirim ke WhatsApp</h3>
+          <p class="text-momo-muted text-xs leading-relaxed">Isi nama, nomor WA, dan alamat. Orderan otomatis tersusun rapi ala struk Sweetmomo ke WhatsApp admin.</p>
+        </div>
+        <div class="bg-momo-cream rounded-2xl p-4 border border-momo-blue/10">
+          <div class="w-8 h-8 rounded-full bg-momo-yellow text-momo-blue font-display font-bold flex items-center justify-center mb-2">3</div>
+          <h3 class="font-bold mb-1">Konfirmasi &amp; Bayar via Admin</h3>
+          <p class="text-momo-muted text-xs leading-relaxed">Tidak perlu bayar di web. Admin cek stok &amp; ongkir dulu, lalu konfirmasi total beserta detail pembayaran.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="kontak" class="max-w-4xl mx-auto px-4 pt-4 pb-8 text-center text-xs text-momo-muted space-y-2">
+    <div class="font-display font-bold text-lg text-momo-blue">sweet momo</div>
+    <p>Instagram: <a href="#" class="text-momo-blue font-semibold underline">@sweetmomo</a> &bull; Mockup UI Landing Page</p>
+  </footer>
+
+  <!-- Floating Bottom Cart Bar -->
+  <div id="floating-cart" class="fixed bottom-4 left-0 right-0 z-40 px-4 pointer-events-none transition-all duration-300 translate-y-24 opacity-0">
+    <div class="max-w-xl mx-auto bg-momo-blue text-white rounded-2xl p-3.5 shadow-xl flex items-center justify-between pointer-events-auto border-2 border-momo-yellow">
+      <div>
+        <div class="text-xs text-momo-yellowLight font-medium"><span id="bar-qty">0</span> item dipilih</div>
+        <div class="font-display font-bold text-lg" id="bar-total">Rp 0</div>
+      </div>
+      <button onclick="openCheckout()" class="bg-momo-yellow hover:bg-momo-yellowLight text-momo-choco font-bold text-sm px-5 py-2.5 rounded-xl transition shadow">
+        Lihat Struk &amp; Order &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal (Receipt Style) -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-momo-cream w-full max-w-md rounded-3xl border-2 border-momo-blue shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="bg-momo-blue text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-lg">Ringkasan Order</h3>
+          <p class="text-xs text-momo-blueSoft">Pesanan akan dikonfirmasi manual oleh admin</p>
+        </div>
+        <button onclick="closeCheckout()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold">&times;</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-4">
+        <!-- Receipt Preview -->
+        <div>
+          <div class="receipt-edge-top"></div>
+          <div class="bg-momo-yellowLight px-4 py-3 font-mono text-xs space-y-2 border-x border-momo-blue/20">
+            <div class="text-center font-display font-bold text-momo-blue text-sm">THANKYOU FOR ORDER!</div>
+            <div id="receipt-items" class="space-y-1.5 border-y border-dashed border-momo-blue/35 py-2"></div>
+            <div class="flex justify-between font-bold text-momo-blue text-sm pt-1">
+              <span>ESTIMASI TOTAL</span>
+              <span id="receipt-total">Rp 0</span>
+            </div>
+            <p class="text-[10px] text-momo-muted text-center">*Pembayaran dilakukan setelah order dikonfirmasi oleh admin (belum termasuk ongkir)</p>
+          </div>
+          <div class="receipt-edge-bottom"></div>
+        </div>
+
+        <!-- Customer Form -->
+        <form id="order-form" class="space-y-3 text-sm relative" onsubmit="return false;">
+          <!-- Honeypot anti-bot field (hidden from real users) -->
+          <div aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;">
+            <label for="cust-hp">Website</label>
+            <input id="cust-hp" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Nama Penerima *</label>
+            <input id="cust-name" type="text" placeholder="Contoh: Rana" required class="w-full px-3.5 py-2 rounded-xl border border-momo-blue/25 bg-white focus:outline-none focus:border-momo-blue" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">No. WhatsApp *</label>
+            <input id="cust-wa" type="tel" placeholder="0812xxxxxxxx" required class="w-full px-3.5 py-2 rounded-xl border border-momo-blue/25 bg-white focus:outline-none focus:border-momo-blue" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Metode Pengiriman</label>
+            <select id="cust-delivery" class="w-full px-3.5 py-2 rounded-xl border border-momo-blue/25 bg-white focus:outline-none focus:border-momo-blue">
+              <option value="Gosend / GrabExpress">Gosend / GrabExpress</option>
+              <option value="Ambil Sendiri (Pickup)">Ambil Sendiri (Pickup)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Alamat Lengkap / Catatan</label>
+            <textarea id="cust-address" rows="2" placeholder="Alamat kirim atau catatan tambahan..." class="w-full px-3.5 py-2 rounded-xl border border-momo-blue/25 bg-white focus:outline-none focus:border-momo-blue"></textarea>
+          </div>
+        </form>
+
+        <!-- Inline Validation / Cooldown Error -->
+        <div id="form-error" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium px-3.5 py-2.5 rounded-xl"></div>
+
+        <!-- Action Button: WhatsApp -->
+        <div class="pt-1">
+          <button id="submit-wa-btn" onclick="submitOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow">
+            <span>Kirim Order via WhatsApp</span>
+          </button>
+        </div>
+
+        <!-- Output Preview Box -->
+        <div id="preview-box" class="hidden bg-white border-2 border-momo-blue/25 rounded-2xl p-3.5 space-y-2.5 text-xs">
+          <div id="preview-title" class="font-bold text-momo-blue"></div>
+          <pre id="preview-text" class="whitespace-pre-wrap font-mono text-[11px] bg-momo-cream p-2.5 rounded-lg border border-momo-blue/10 max-h-40 overflow-y-auto"></pre>
+          <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-center bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold py-2 rounded-xl transition">
+            Buka Link wa.me Sekarang &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ganti dengan nomor WhatsApp admin Sweetmomo (format 628xxx tanpa + atau spasi)
+    const ADMIN_WA_NUMBER = '6281234567890';
+    const COOLDOWN_SECONDS = 120;
+    const COOLDOWN_KEY = 'sweetmomo_last_order_at';
+
+    // Sample menu based on Sweetmomo IG screenshot (prices are placeholder)
+    const PRODUCTS = [
+      {
+        id: 'monster-cookie',
+        name: 'Monster Cookie',
+        category: 'cookies',
+        price: 22000,
+        badge: 'Best Seller',
+        desc: 'Soft cookie biru ikonik dengan choco chips & isian lumer.',
+        color: 'bg-[#2C6B9E]'
+      },
+      {
+        id: 'og-walnut-gf',
+        name: 'OG Walnut Gluten Free',
+        category: 'cookies',
+        price: 25000,
+        badge: 'Gluten Free',
+        desc: 'Klasik golden cookie dengan topping walnut panggang renyah.',
+        color: 'bg-[#C49A5B]'
+      },
+      {
+        id: 'oreo-smores',
+        name: "Oreo S'mores",
+        category: 'cookies',
+        price: 24000,
+        badge: 'Favorit',
+        desc: 'Perpaduan remahan Oreo dan marshmallow panggang lembut.',
+        color: 'bg-[#D8C39E]'
+      },
+      {
+        id: 'day-night',
+        name: 'Day & Night Cookie',
+        category: 'cookies',
+        price: 24000,
+        badge: 'New',
+        desc: 'Dua rasa dalam satu cookie: dark cocoa & vanilla choco chip.',
+        color: 'bg-gradient-to-r from-[#3D2B24] to-[#E3C58E]'
+      },
+      {
+        id: 'susu-kurma',
+        name: 'Susu Kurma 500 ml',
+        category: 'drinks',
+        price: 35000,
+        badge: '500 ml',
+        desc: 'Susu segar creamy dengan manis alami kurma pilihan.',
+        color: 'bg-[#E5D3BD]'
+      },
+      {
+        id: 'sweet-bite-choco',
+        name: 'Sweet Bite — Choco',
+        category: 'bite',
+        price: 18000,
+        badge: 'Snack Pack',
+        desc: 'Bite-sized choco cookies praktis untuk ngemil.',
+        color: 'bg-[#4E3529]'
+      },
+      {
+        id: 'sweet-bite-matcha',
+        name: 'Sweet Bite — Matcha',
+        category: 'bite',
+        price: 19000,
+        badge: 'Snack Pack',
+        desc: 'Bite-sized cookies dengan aroma matcha yang lembut.',
+        color: 'bg-[#7BA05B]'
+      },
+      {
+        id: 'sweet-bite-crackers',
+        name: 'Sweet Bite — Crackers',
+        category: 'bite',
+        price: 19000,
+        badge: 'Snack Pack',
+        desc: 'Tekstur renyah gurih-manis dengan crackers.',
+        color: 'bg-[#D9A760]'
+      }
+    ];
+
+    const cart = {};
+    let activeCategory = 'all';
+
+    const formatRp = (num) => 'Rp ' + num.toLocaleString('id-ID');
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = activeCategory === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map(p => {
+        const qty = cart[p.id] || 0;
+        return `
+          <div class="bg-white rounded-2xl border-2 border-momo-blue/15 p-4 flex flex-col justify-between card-shadow">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="w-14 h-14 rounded-full ${p.color} border-2 border-momo-blue/20 shrink-0 shadow-inner"></div>
+                <span class="bg-momo-yellow text-momo-blueDark text-[11px] font-bold px-2.5 py-1 rounded-full">${p.badge}</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-momo-choco leading-snug">${p.name}</h3>
+              <p class="text-xs text-momo-muted mt-1 leading-relaxed">${p.desc}</p>
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-momo-blue/10">
+              <span class="font-bold text-momo-blue text-sm">${formatRp(p.price)}</span>
+              ${qty === 0 ? `
+                <button onclick="updateQty('${p.id}', 1)" class="bg-momo-blue hover:bg-momo-blueDark text-white text-xs font-bold px-3.5 py-2 rounded-full transition">
+                  + Tambah
+                </button>
+              ` : `
+                <div class="flex items-center gap-2 bg-momo-blueSoft rounded-full px-2 py-1">
+                  <button onclick="updateQty('${p.id}', -1)" class="w-6 h-6 rounded-full bg-white text-momo-blue font-bold text-sm leading-none">-</button>
+                  <span class="font-bold text-xs w-4 text-center">${qty}</span>
+                  <button onclick="updateQty('${p.id}', 1)" class="w-6 h-6 rounded-full bg-momo-blue text-white font-bold text-sm leading-none">+</button>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateQty(id, delta) {
+      cart[id] = Math.max(0, (cart[id] || 0) + delta);
+      if (cart[id] === 0) delete cart[id];
+      renderProducts();
+      updateCartUI();
+    }
+
+    function getCartSummary() {
+      let totalQty = 0;
+      let totalPrice = 0;
+      const items = [];
+      for (const [id, qty] of Object.entries(cart)) {
+        const prod = PRODUCTS.find(p => p.id === id);
+        if (prod && qty > 0) {
+          totalQty += qty;
+          totalPrice += prod.price * qty;
+          items.push({ ...prod, qty, subtotal: prod.price * qty });
+        }
+      }
+      return { totalQty, totalPrice, items };
+    }
+
+    function updateCartUI() {
+      const { totalQty, totalPrice, items } = getCartSummary();
+      document.getElementById('nav-cart-count').textContent = totalQty;
+      document.getElementById('bar-qty').textContent = totalQty;
+      document.getElementById('bar-total').textContent = formatRp(totalPrice);
+
+      const bar = document.getElementById('floating-cart');
+      if (totalQty > 0) {
+        bar.classList.remove('translate-y-24', 'opacity-0');
+      } else {
+        bar.classList.add('translate-y-24', 'opacity-0');
+      }
+
+      const receiptEl = document.getElementById('receipt-items');
+      if (items.length === 0) {
+        receiptEl.innerHTML = '<div class="text-center text-momo-muted py-2">Keranjang masih kosong.</div>';
+      } else {
+        receiptEl.innerHTML = items.map(i => `
+          <div class="flex justify-between items-center gap-2">
+            <span>${i.qty}x ${i.name}</span>
+            <span class="font-semibold">${formatRp(i.subtotal)}</span>
+          </div>
+        `).join('');
+      }
+      document.getElementById('receipt-total').textContent = formatRp(totalPrice);
+    }
+
+    let cooldownTimer = null;
+
+    function getRemainingCooldown() {
+      const last = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
+      if (!last) return 0;
+      const elapsed = Math.floor((Date.now() - last) / 1000);
+      return Math.max(0, COOLDOWN_SECONDS - elapsed);
+    }
+
+    function updateCooldownUI() {
+      const btn = document.getElementById('submit-wa-btn');
+      const remaining = getRemainingCooldown();
+      if (remaining > 0) {
+        btn.disabled = true;
+        btn.querySelector('span').textContent = `Order terkirim — tunggu ${remaining} detik`;
+      } else {
+        btn.disabled = false;
+        btn.querySelector('span').textContent = 'Kirim Order via WhatsApp';
+        if (cooldownTimer) {
+          clearInterval(cooldownTimer);
+          cooldownTimer = null;
+        }
+      }
+    }
+
+    function startCooldown() {
+      localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+      updateCooldownUI();
+      if (cooldownTimer) clearInterval(cooldownTimer);
+      cooldownTimer = setInterval(updateCooldownUI, 1000);
+    }
+
+    function showFormError(msg) {
+      const el = document.getElementById('form-error');
+      if (!msg) {
+        el.classList.add('hidden');
+        el.textContent = '';
+        return;
+      }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function openCheckout() {
+      updateCartUI();
+      showFormError('');
+      document.getElementById('preview-box').classList.add('hidden');
+      updateCooldownUI();
+      if (getRemainingCooldown() > 0 && !cooldownTimer) {
+        cooldownTimer = setInterval(updateCooldownUI, 1000);
+      }
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckout() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitOrder() {
+      showFormError('');
+
+      // 1. Honeypot check (bot trap)
+      if (document.getElementById('cust-hp').value.trim() !== '') {
+        return;
+      }
+
+      // 2. Cooldown check
+      const remaining = getRemainingCooldown();
+      if (remaining > 0) {
+        showFormError(`Kamu baru saja mengirim order. Tunggu ${remaining} detik lagi ya.`);
+        return;
+      }
+
+      // 3. Cart & input validation
+      const { totalQty, totalPrice, items } = getCartSummary();
+      if (totalQty === 0) {
+        showFormError('Pilih minimal 1 menu dulu ya!');
+        return;
+      }
+
+      const name = document.getElementById('cust-name').value.trim();
+      const rawWa = document.getElementById('cust-wa').value.trim();
+      const digitsWa = rawWa.replace(/[^0-9]/g, '');
+      const delivery = document.getElementById('cust-delivery').value;
+      const address = document.getElementById('cust-address').value.trim() || '-';
+
+      if (name.length < 2) {
+        showFormError('Isi nama penerima minimal 2 huruf ya.');
+        return;
+      }
+      if (!/^(08|628)[0-9]{8,12}$/.test(digitsWa)) {
+        showFormError('Format No. WhatsApp tidak valid (contoh: 081234567890).');
+        return;
+      }
+
+      const itemLines = items.map(i => `- ${i.qty}x ${i.name} (${formatRp(i.subtotal)})`).join('\n');
+      const message =
+`HALO SWEET MOMO!
+ORDER BARU:
+${itemLines}
+
+Estimasi Total: ${formatRp(totalPrice)} (belum ongkir)
+------------------
+Nama: ${name}
+No. WA: ${rawWa}
+Pengiriman: ${delivery}
+Alamat/Catatan: ${address}
+(Menunggu konfirmasi admin untuk total akhir & pembayaran)`;
+
+      const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(message)}`;
+
+      const previewBox = document.getElementById('preview-box');
+      const previewTitle = document.getElementById('preview-title');
+      const previewText = document.getElementById('preview-text');
+      const waLink = document.getElementById('wa-direct-link');
+
+      previewTitle.textContent = 'Pesan Order Siap Dikirim ke WhatsApp Admin:';
+      previewText.textContent = message;
+      waLink.href = waUrl;
+      previewBox.classList.remove('hidden');
+
+      startCooldown();
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Category tab switching
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.classList.remove('bg-momo-blue', 'text-white');
+          b.classList.add('bg-white', 'text-momo-choco', 'border', 'border-momo-blue/25');
+        });
+        btn.classList.add('bg-momo-blue', 'text-white');
+        btn.classList.remove('bg-white', 'text-momo-choco', 'border', 'border-momo-blue/25');
+        activeCategory = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
