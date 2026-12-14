@@ -64,7 +64,7 @@ const PRODUCTS = [
     category: 'cookies',
     price: 18000,
     badge: 'Two-Tone',
-    desc: 'Dua rasa dalam satu cookie: dark cocoa & vanilla choco chip.',
+    desc: 'Dua rasa dalam satu cookie: dark cocoa & vanilla milk.',
     color: 'bg-gradient-to-r from-[#3D2B24] to-[#E3C58E]',
     image: 'assets/day-and-night-removebg.png'
   },
