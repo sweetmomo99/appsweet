@@ -264,7 +264,7 @@ function openProductDetail(p) {
     : 'Hangatkan 10–15 detik di microwave atau 2 menit di air fryer agar cokelat kembali lumer.';
   document.getElementById('detail-storage').textContent = isDrink
     ? '3–4 hari di dalam kulkas (suhu 2–4°C).'
-    : '5 hari di suhu ruang (wadah tertutup) atau 10 hari di kulkas.';
+    : '7 hari di suhu ruang (wadah tertutup) atau 14 hari di chiller/kulkas.';
 
   const modal = document.getElementById('product-detail-modal');
   modal.classList.remove('hidden');
