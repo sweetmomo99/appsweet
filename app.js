@@ -696,6 +696,19 @@ document.getElementById('product-detail-modal').addEventListener('click', (e) =>
   el.addEventListener('change', saveCustomerInfo);
 });
 
+function hidePageLoader() {
+  const loader = document.getElementById('page-loader');
+  if (!loader || loader.dataset.hidden === '1') return;
+  loader.dataset.hidden = '1';
+  loader.classList.add('opacity-0', 'pointer-events-none');
+  setTimeout(() => loader.remove(), 300);
+}
+
+window.addEventListener('load', () => {
+  setTimeout(hidePageLoader, 250);
+});
+setTimeout(hidePageLoader, 1500);
+
 // Initialize
 applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 loadSavedCart();
