@@ -188,7 +188,7 @@
           </div>
           <div class="flex justify-between gap-2">
             <span class="text-momo-muted">Instagram</span>
-            <a href="#kontak" class="font-semibold text-momo-blue underline">@sweetmomo</a>
+            <a href="https://www.instagram.com/swe__etmomo/" target="_blank" class="font-semibold text-momo-blue underline">@sweetmomo</a>
           </div>
         </div>
       </div>
@@ -242,7 +242,7 @@
   <!-- Footer -->
   <footer id="kontak" class="max-w-4xl mx-auto px-4 pt-4 pb-8 text-center text-xs text-momo-muted space-y-2">
     <div class="font-display font-bold text-lg text-momo-blue">sweet momo</div>
-    <p>Instagram: <a href="#" class="text-momo-blue font-semibold underline">@sweetmomo</a> &bull; Mockup UI Landing Page</p>
+    <p>Instagram: <a href="https://www.instagram.com/swe__etmomo/" target="_blank" class="text-momo-blue font-semibold underline">@sweetmomo</a> &bull; Create with ❤️</p>
   </footer>
 
   <!-- Floating Bottom Cart Bar -->
@@ -519,12 +519,20 @@
       return Math.max(0, COOLDOWN_SECONDS - elapsed);
     }
 
+    function formatDuration(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      if (mins > 0 && secs > 0) return `${mins} menit ${secs} detik`;
+      if (mins > 0) return `${mins} menit`;
+      return `${secs} detik`;
+    }
+
     function updateCooldownUI() {
       const btn = document.getElementById('submit-wa-btn');
       const remaining = getRemainingCooldown();
       if (remaining > 0) {
         btn.disabled = true;
-        btn.querySelector('span').textContent = `Order terkirim — tunggu ${remaining} detik`;
+        btn.querySelector('span').textContent = `Order terkirim — tunggu ${formatDuration(remaining)}`;
       } else {
         btn.disabled = false;
         btn.querySelector('span').textContent = 'Kirim Order via WhatsApp';
@@ -583,7 +591,7 @@
       // 2. Cooldown check
       const remaining = getRemainingCooldown();
       if (remaining > 0) {
-        showFormError(`Kamu baru saja mengirim order. Tunggu ${remaining} detik lagi ya.`);
+        showFormError(`Kamu baru saja mengirim order. Tunggu ${formatDuration(remaining)} lagi ya.`);
         return;
       }
 
