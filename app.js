@@ -134,7 +134,7 @@ function createProductCard(p) {
   );
 
   // Top section (clickable button for reliable mobile tap)
-  const top = createEl('button', 'w-full text-left cursor-pointer focus:outline-none touch-manipulation');
+  const top = createEl('button', 'group w-full text-left cursor-pointer focus:outline-none touch-manipulation');
   top.type = 'button';
   top.addEventListener('click', () => openProductDetail(p));
 
@@ -143,7 +143,7 @@ function createProductCard(p) {
   if (p.image) {
     thumb = createEl(
       'div',
-      'w-16 h-16 rounded-2xl bg-momo-cream dark:bg-[#191411] border border-momo-blue/15 dark:border-white/10 p-1 shrink-0 flex items-center justify-center overflow-hidden hover:scale-105 transition'
+      'w-16 h-16 rounded-2xl bg-momo-cream dark:bg-[#191411] border border-momo-blue/25 dark:border-white/15 ring-2 ring-momo-yellow/80 dark:ring-momo-yellow/40 group-hover:ring-momo-blue p-1 shrink-0 flex items-center justify-center overflow-hidden group-hover:scale-105 group-active:scale-95 transition'
     );
     const img = createEl('img', 'w-full h-full object-contain pointer-events-none');
     img.src = p.image;
@@ -151,14 +151,15 @@ function createProductCard(p) {
     img.loading = 'lazy';
     thumb.appendChild(img);
   } else {
-    thumb = createEl('div', `w-14 h-14 rounded-full ${p.color} border-2 border-momo-blue/20 shrink-0 shadow-inner`);
+    thumb = createEl('div', `w-14 h-14 rounded-full ${p.color} border-2 border-momo-blue/20 ring-2 ring-momo-yellow/80 shrink-0 shadow-inner`);
   }
   const badge = createEl('span', 'bg-momo-yellow text-momo-blueDark text-[11px] font-bold px-2.5 py-1 rounded-full', p.badge);
   headerRow.append(thumb, badge);
 
-  const title = createEl('h3', 'font-display font-bold text-lg text-momo-choco dark:text-[#F5EFE6] leading-snug hover:text-momo-blue dark:hover:text-momo-yellow transition', p.name);
+  const title = createEl('h3', 'font-display font-bold text-lg text-momo-choco dark:text-[#F5EFE6] leading-snug group-hover:text-momo-blue dark:group-hover:text-momo-yellow transition', p.name);
   const desc = createEl('p', 'text-xs text-momo-muted dark:text-[#B8ACA3] mt-1 leading-relaxed', p.desc);
-  top.append(headerRow, title, desc);
+  const hint = createEl('span', 'inline-block mt-2 text-[11px] font-semibold text-momo-blue dark:text-momo-yellow underline decoration-dotted underline-offset-2', 'Ketuk untuk lihat detail →');
+  top.append(headerRow, title, desc, hint);
 
   // Bottom section
   const bottom = createEl('div', 'flex items-center justify-between mt-4 pt-3 border-t border-momo-blue/10 dark:border-white/10');
