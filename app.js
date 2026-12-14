@@ -3,6 +3,8 @@ const ADMIN_WA_NUMBER = '6282233364890';
 const COOLDOWN_SECONDS = 240;
 const COOLDOWN_KEY = 'sweetmomo_last_order_at';
 const THEME_KEY = 'sweetmomo_theme';
+const CART_KEY = 'sweetmomo_cart';
+const CUSTOMER_KEY = 'sweetmomo_customer';
 
 // Menu & harga resmi Sweetmomo
 const PRODUCTS = [
@@ -138,7 +140,7 @@ function createProductCard(p) {
   if (p.image) {
     thumb = createEl(
       'div',
-      'w-16 h-16 rounded-2xl bg-momo-cream dark:bg-[#191411] border border-momo-blue/15 dark:border-white/10 p-1 shrink-0 flex items-center justify-center overflow-hidden'
+      'w-16 h-16 rounded-2xl bg-momo-cream dark:bg-[#191411] border border-momo-blue/15 dark:border-white/10 p-1 shrink-0 flex items-center justify-center overflow-hidden cursor-pointer hover:scale-105 transition'
     );
     const img = createEl('img', 'w-full h-full object-contain');
     img.src = p.image;
@@ -146,12 +148,14 @@ function createProductCard(p) {
     img.loading = 'lazy';
     thumb.appendChild(img);
   } else {
-    thumb = createEl('div', `w-14 h-14 rounded-full ${p.color} border-2 border-momo-blue/20 shrink-0 shadow-inner`);
+    thumb = createEl('div', `w-14 h-14 rounded-full ${p.color} border-2 border-momo-blue/20 shrink-0 shadow-inner cursor-pointer`);
   }
+  thumb.addEventListener('click', () => openProductDetail(p));
   const badge = createEl('span', 'bg-momo-yellow text-momo-blueDark text-[11px] font-bold px-2.5 py-1 rounded-full', p.badge);
   headerRow.append(thumb, badge);
 
-  const title = createEl('h3', 'font-display font-bold text-lg text-momo-choco dark:text-[#F5EFE6] leading-snug', p.name);
+  const title = createEl('h3', 'font-display font-bold text-lg text-momo-choco dark:text-[#F5EFE6] leading-snug cursor-pointer hover:text-momo-blue dark:hover:text-momo-yellow transition', p.name);
+  title.addEventListener('click', () => openProductDetail(p));
   const desc = createEl('p', 'text-xs text-momo-muted dark:text-[#B8ACA3] mt-1 leading-relaxed', p.desc);
   top.append(headerRow, title, desc);
 
@@ -201,9 +205,81 @@ function renderProducts() {
   grid.replaceChildren(fragment);
 }
 
+function saveCart() {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function loadSavedCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+    for (const [id, qty] of Object.entries(saved)) {
+      if (PRODUCTS.some(p => p.id === id) && Number(qty) > 0) {
+        cart[id] = Number(qty);
+      }
+    }
+  } catch {
+    // Ignore malformed localStorage data
+  }
+}
+
+function saveCustomerInfo() {
+  const payload = {
+    name: document.getElementById('cust-name').value,
+    wa: document.getElementById('cust-wa').value,
+    delivery: document.getElementById('cust-delivery').value,
+    address: document.getElementById('cust-address').value
+  };
+  localStorage.setItem(CUSTOMER_KEY, JSON.stringify(payload));
+}
+
+function loadSavedCustomerInfo() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CUSTOMER_KEY) || '{}');
+    if (saved.name) document.getElementById('cust-name').value = saved.name;
+    if (saved.wa) document.getElementById('cust-wa').value = saved.wa;
+    if (saved.delivery) document.getElementById('cust-delivery').value = saved.delivery;
+    if (saved.address) document.getElementById('cust-address').value = saved.address;
+  } catch {
+    // Ignore malformed localStorage data
+  }
+}
+
+let activeDetailProductId = null;
+
+function openProductDetail(p) {
+  activeDetailProductId = p.id;
+  const img = document.getElementById('detail-img');
+  img.src = p.image || 'assets/sweetmomo.png';
+  img.alt = p.name;
+  document.getElementById('detail-name').textContent = p.name;
+  document.getElementById('detail-badge').textContent = p.badge;
+  document.getElementById('detail-price').textContent = formatRp(p.price);
+  document.getElementById('detail-desc').textContent = p.desc;
+
+  const isDrink = p.category === 'drinks';
+  document.getElementById('detail-serving').textContent = isDrink
+    ? 'Kocok terlebih dahulu sebelum diminum. Paling nikmat disajikan dingin.'
+    : 'Hangatkan 10–15 detik di microwave atau 2 menit di air fryer agar cokelat kembali lumer.';
+  document.getElementById('detail-storage').textContent = isDrink
+    ? '3–4 hari di dalam kulkas (suhu 2–4°C).'
+    : '5 hari di suhu ruang (wadah tertutup) atau 10 hari di kulkas.';
+
+  const modal = document.getElementById('product-detail-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeProductDetail() {
+  const modal = document.getElementById('product-detail-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  activeDetailProductId = null;
+}
+
 function updateQty(id, delta) {
   cart[id] = Math.max(0, (cart[id] || 0) + delta);
   if (cart[id] === 0) delete cart[id];
+  saveCart();
   renderProducts();
   updateCartUI();
 }
@@ -601,8 +677,26 @@ document.getElementById('submit-wa-btn').addEventListener('click', submitOrder);
 document.getElementById('cancel-confirm-btn').addEventListener('click', closeConfirmModal);
 document.getElementById('proceed-confirm-btn').addEventListener('click', confirmSendOrder);
 document.getElementById('download-receipt-btn').addEventListener('click', downloadReceiptPng);
+document.getElementById('close-detail-btn').addEventListener('click', closeProductDetail);
+document.getElementById('detail-add-btn').addEventListener('click', () => {
+  if (activeDetailProductId) {
+    updateQty(activeDetailProductId, 1);
+    closeProductDetail();
+  }
+});
+document.getElementById('product-detail-modal').addEventListener('click', (e) => {
+  if (e.target.id === 'product-detail-modal') closeProductDetail();
+});
+
+['cust-name', 'cust-wa', 'cust-delivery', 'cust-address'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', saveCustomerInfo);
+  el.addEventListener('change', saveCustomerInfo);
+});
 
 // Initialize
 applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+loadSavedCart();
+loadSavedCustomerInfo();
 renderProducts();
 updateCartUI();

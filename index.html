@@ -196,6 +196,63 @@
     </div>
   </section>
 
+  <!-- FAQ Section -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 pb-10">
+    <div class="bg-white dark:bg-[#231C17] rounded-3xl border-2 border-momo-blue/20 dark:border-white/10 p-6 sm:p-8 space-y-4">
+      <div class="space-y-1">
+        <h2 class="font-display font-bold text-2xl text-momo-blue dark:text-momo-yellow">Pertanyaan Umum (FAQ)</h2>
+        <p class="text-xs text-momo-muted dark:text-[#B8ACA3]">Info cepat seputar ketahanan produk, penyajian, dan pengiriman.</p>
+      </div>
+      <div class="space-y-2.5 text-sm">
+        <details class="group bg-momo-cream dark:bg-[#191411] rounded-2xl border border-momo-blue/15 dark:border-white/10 p-4">
+          <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-2 text-momo-choco dark:text-[#F5EFE6]">
+            <span>Berapa lama Soft Cookies Sweetmomo tahan?</span>
+            <span class="text-momo-blue dark:text-momo-yellow font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-xs text-momo-muted dark:text-[#B8ACA3] mt-2 leading-relaxed">
+            Soft cookies tahan hingga 5 hari di suhu ruang (wadah tertutup rapat) atau 10 hari di dalam kulkas.
+          </p>
+        </details>
+        <details class="group bg-momo-cream dark:bg-[#191411] rounded-2xl border border-momo-blue/15 dark:border-white/10 p-4">
+          <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-2 text-momo-choco dark:text-[#F5EFE6]">
+            <span>Bagaimana cara memanaskan cookies agar lumer lagi?</span>
+            <span class="text-momo-blue dark:text-momo-yellow font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-xs text-momo-muted dark:text-[#B8ACA3] mt-2 leading-relaxed">
+            Hangatkan 10–15 detik di microwave atau 2 menit di air fryer/oven suhu 160°C agar bagian luar tetap renyah dan cokelat di dalam kembali lumer.
+          </p>
+        </details>
+        <details class="group bg-momo-cream dark:bg-[#191411] rounded-2xl border border-momo-blue/15 dark:border-white/10 p-4">
+          <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-2 text-momo-choco dark:text-[#F5EFE6]">
+            <span>Susu Kurma tahan berapa lama?</span>
+            <span class="text-momo-blue dark:text-momo-yellow font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-xs text-momo-muted dark:text-[#B8ACA3] mt-2 leading-relaxed">
+            Simpan di kulkas (suhu 2–4°C), tahan 3–4 hari sejak diterima. Kocok terlebih dahulu sebelum diminum dan sebaiknya segera dihabiskan setelah dibuka.
+          </p>
+        </details>
+        <details class="group bg-momo-cream dark:bg-[#191411] rounded-2xl border border-momo-blue/15 dark:border-white/10 p-4">
+          <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-2 text-momo-choco dark:text-[#F5EFE6]">
+            <span>Apakah bisa pesan untuk hampers atau acara?</span>
+            <span class="text-momo-blue dark:text-momo-yellow font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-xs text-momo-muted dark:text-[#B8ACA3] mt-2 leading-relaxed">
+            Bisa banget! Tulis aja di kolom catatan saat checkout (misal butuh kartu ucapan atau request tanggal kirim), nanti admin bantu aturkan via WhatsApp.
+          </p>
+        </details>
+        <details class="group bg-momo-cream dark:bg-[#191411] rounded-2xl border border-momo-blue/15 dark:border-white/10 p-4">
+          <summary class="font-bold cursor-pointer list-none flex items-center justify-between gap-2 text-momo-choco dark:text-[#F5EFE6]">
+            <span>Kenapa pembayarannya tidak langsung di web?</span>
+            <span class="text-momo-blue dark:text-momo-yellow font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-xs text-momo-muted dark:text-[#B8ACA3] mt-2 leading-relaxed">
+            Supaya admin bisa cek ketersediaan stok harian dan hitung ongkir yang paling pas dulu sebelum kamu transfer/bayar.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer id="kontak" class="max-w-4xl mx-auto px-4 pt-4 pb-8 text-center text-xs text-momo-muted dark:text-[#B8ACA3] space-y-2">
     <div class="font-display font-bold text-lg text-momo-blue dark:text-momo-yellow">sweet momo</div>
@@ -311,6 +368,31 @@
         </button>
         <button id="proceed-confirm-btn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl transition shadow">
           Ya, Kirim Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="product-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-[#231C17] w-full max-w-sm rounded-3xl border-2 border-momo-blue dark:border-momo-yellow/70 shadow-2xl overflow-hidden">
+      <div class="bg-momo-yellow dark:bg-[#2A221B] p-6 flex flex-col items-center relative border-b border-momo-blue/15 dark:border-white/10">
+        <button id="close-detail-btn" type="button" aria-label="Tutup detail" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 dark:bg-[#191411] text-momo-choco dark:text-[#F5EFE6] font-bold flex items-center justify-center shadow">&times;</button>
+        <img id="detail-img" src="" alt="" class="w-36 h-36 object-contain drop-shadow-md" />
+      </div>
+      <div class="p-5 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <h3 id="detail-name" class="font-display font-bold text-xl text-momo-choco dark:text-[#F5EFE6]"></h3>
+          <span id="detail-badge" class="bg-momo-yellow text-momo-blueDark text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0"></span>
+        </div>
+        <div id="detail-price" class="font-bold text-momo-blue dark:text-momo-yellow text-base"></div>
+        <p id="detail-desc" class="text-xs text-momo-muted dark:text-[#B8ACA3] leading-relaxed"></p>
+        <div class="bg-momo-cream dark:bg-[#191411] rounded-2xl border border-momo-blue/15 dark:border-white/10 p-3 space-y-1.5 text-xs">
+          <div><strong class="text-momo-blue dark:text-momo-yellow">Saran Penyajian:</strong> <span id="detail-serving" class="text-momo-muted dark:text-[#B8ACA3]"></span></div>
+          <div><strong class="text-momo-blue dark:text-momo-yellow">Ketahanan:</strong> <span id="detail-storage" class="text-momo-muted dark:text-[#B8ACA3]"></span></div>
+        </div>
+        <button id="detail-add-btn" type="button" class="w-full bg-momo-blue hover:bg-momo-blueDark text-white font-bold py-3 rounded-xl text-sm transition shadow">
+          + Tambah ke Keranjang
         </button>
       </div>
     </div>
