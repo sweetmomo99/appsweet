@@ -4,79 +4,107 @@ const COOLDOWN_SECONDS = 240;
 const COOLDOWN_KEY = 'sweetmomo_last_order_at';
 const THEME_KEY = 'sweetmomo_theme';
 
-// Sample menu based on Sweetmomo IG screenshot (prices are placeholder)
+// Menu & harga resmi Sweetmomo
 const PRODUCTS = [
   {
-    id: 'monster-cookie',
-    name: 'Monster Cookie',
+    id: 'the-og',
+    name: 'The Og',
     category: 'cookies',
-    price: 22000,
+    price: 17000,
     badge: 'Best Seller',
-    desc: 'Soft cookie biru ikonik dengan choco chips & isian lumer.',
-    color: 'bg-[#2C6B9E]'
+    desc: 'Classic golden soft cookie dengan choco chips melimpah.',
+    color: 'bg-[#C49A5B]',
+    image: 'assets/the-og-removebg.png'
   },
   {
-    id: 'og-walnut-gf',
-    name: 'OG Walnut Gluten Free',
+    id: 'midnight-melt',
+    name: 'Midnight Melt',
     category: 'cookies',
-    price: 25000,
-    badge: 'Gluten Free',
-    desc: 'Klasik golden cookie dengan topping walnut panggang renyah.',
-    color: 'bg-[#C49A5B]'
+    price: 19000,
+    badge: 'Dark Choco',
+    desc: 'Soft cookie dark cocoa pekat dengan isian cokelat lumer.',
+    color: 'bg-[#2E231D]',
+    image: 'assets/midnight-melt-removebg.png'
   },
   {
     id: 'oreo-smores',
     name: "Oreo S'mores",
     category: 'cookies',
-    price: 24000,
-    badge: 'Favorit',
+    price: 19000,
+    badge: 'Best Seller',
     desc: 'Perpaduan remahan Oreo dan marshmallow panggang lembut.',
-    color: 'bg-[#D8C39E]'
+    color: 'bg-[#D8C39E]',
+    image: 'assets/oreo-smores-removebg.png'
+  },
+  {
+    id: 'mallow-crunch',
+    name: 'Mallow Crunch',
+    category: 'cookies',
+    price: 19000,
+    badge: 'Best Seller',
+    desc: 'Soft cookie renyah-lembut dengan marshmallow & choco chunks.',
+    color: 'bg-[#D9A760]',
+    image: 'assets/mallow-crunch-removebg.png'
+  },
+  {
+    id: 'choco-melt',
+    name: 'Choco Melt',
+    category: 'cookies',
+    price: 19000,
+    badge: 'Best Seller',
+    desc: 'Cookie cokelat dengan topping marshmallow panggang & lelehan cokelat.',
+    color: 'bg-[#4E3529]',
+    image: 'assets/choco-melt-removebg.png'
   },
   {
     id: 'day-night',
-    name: 'Day & Night Cookie',
+    name: 'Day & Night',
     category: 'cookies',
-    price: 24000,
-    badge: 'New',
+    price: 18000,
+    badge: 'Two-Tone',
     desc: 'Dua rasa dalam satu cookie: dark cocoa & vanilla choco chip.',
-    color: 'bg-gradient-to-r from-[#3D2B24] to-[#E3C58E]'
+    color: 'bg-gradient-to-r from-[#3D2B24] to-[#E3C58E]',
+    image: 'assets/day-and-night-removebg.png'
   },
   {
-    id: 'susu-kurma',
-    name: 'Susu Kurma 500 ml',
+    id: 'red-mood',
+    name: 'Red Mood',
+    category: 'cookies',
+    price: 18000,
+    badge: 'Red Velvet',
+    desc: 'Soft cookie red velvet lembut dengan white choco chips.',
+    color: 'bg-[#8F2D36]',
+    image: 'assets/red-mood-removebg.png'
+  },
+  {
+    id: 'berry-bloom',
+    name: 'Berry Bloom',
+    category: 'cookies',
+    price: 19000,
+    badge: 'Fruity',
+    desc: 'Soft cookie manis-segar dengan potongan berry pilihan.',
+    color: 'bg-[#C99B6B]',
+    image: 'assets/berry-bloom-removebg.png'
+  },
+  {
+    id: 'susu-kurma-500',
+    name: 'Susu Kurma 500ml',
     category: 'drinks',
-    price: 35000,
+    price: 30000,
     badge: '500 ml',
     desc: 'Susu segar creamy dengan manis alami kurma pilihan.',
-    color: 'bg-[#E5D3BD]'
+    color: 'bg-[#E5D3BD]',
+    image: 'assets/susu kurma 500ml.png'
   },
   {
-    id: 'sweet-bite-choco',
-    name: 'Sweet Bite — Choco',
-    category: 'bite',
+    id: 'susu-kurma-250',
+    name: 'Susu Kurma 250ml',
+    category: 'drinks',
     price: 18000,
-    badge: 'Snack Pack',
-    desc: 'Bite-sized choco cookies praktis untuk ngemil.',
-    color: 'bg-[#4E3529]'
-  },
-  {
-    id: 'sweet-bite-matcha',
-    name: 'Sweet Bite — Matcha',
-    category: 'bite',
-    price: 19000,
-    badge: 'Snack Pack',
-    desc: 'Bite-sized cookies dengan aroma matcha yang lembut.',
-    color: 'bg-[#7BA05B]'
-  },
-  {
-    id: 'sweet-bite-crackers',
-    name: 'Sweet Bite — Crackers',
-    category: 'bite',
-    price: 19000,
-    badge: 'Snack Pack',
-    desc: 'Tekstur renyah gurih-manis dengan crackers.',
-    color: 'bg-[#D9A760]'
+    badge: '250 ml',
+    desc: 'Ukuran praktis 250 ml, segar dan creamy dengan kurma pilihan.',
+    color: 'bg-[#EADBC8]',
+    image: 'assets/susu kurma 250ml.png'
   }
 ];
 
@@ -106,9 +134,22 @@ function createProductCard(p) {
   // Top section
   const top = createEl('div');
   const headerRow = createEl('div', 'flex items-start justify-between gap-2 mb-3');
-  const avatar = createEl('div', `w-14 h-14 rounded-full ${p.color} border-2 border-momo-blue/20 shrink-0 shadow-inner`);
+  let thumb;
+  if (p.image) {
+    thumb = createEl(
+      'div',
+      'w-16 h-16 rounded-2xl bg-momo-cream dark:bg-[#191411] border border-momo-blue/15 dark:border-white/10 p-1 shrink-0 flex items-center justify-center overflow-hidden'
+    );
+    const img = createEl('img', 'w-full h-full object-contain');
+    img.src = p.image;
+    img.alt = p.name;
+    img.loading = 'lazy';
+    thumb.appendChild(img);
+  } else {
+    thumb = createEl('div', `w-14 h-14 rounded-full ${p.color} border-2 border-momo-blue/20 shrink-0 shadow-inner`);
+  }
   const badge = createEl('span', 'bg-momo-yellow text-momo-blueDark text-[11px] font-bold px-2.5 py-1 rounded-full', p.badge);
-  headerRow.append(avatar, badge);
+  headerRow.append(thumb, badge);
 
   const title = createEl('h3', 'font-display font-bold text-lg text-momo-choco dark:text-[#F5EFE6] leading-snug', p.name);
   const desc = createEl('p', 'text-xs text-momo-muted dark:text-[#B8ACA3] mt-1 leading-relaxed', p.desc);
