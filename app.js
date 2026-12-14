@@ -133,29 +133,30 @@ function createProductCard(p) {
     'bg-white dark:bg-[#231C17] rounded-2xl border-2 border-momo-blue/15 dark:border-white/10 p-4 flex flex-col justify-between card-shadow'
   );
 
-  // Top section
-  const top = createEl('div');
+  // Top section (clickable button for reliable mobile tap)
+  const top = createEl('button', 'w-full text-left cursor-pointer focus:outline-none touch-manipulation');
+  top.type = 'button';
+  top.addEventListener('click', () => openProductDetail(p));
+
   const headerRow = createEl('div', 'flex items-start justify-between gap-2 mb-3');
   let thumb;
   if (p.image) {
     thumb = createEl(
       'div',
-      'w-16 h-16 rounded-2xl bg-momo-cream dark:bg-[#191411] border border-momo-blue/15 dark:border-white/10 p-1 shrink-0 flex items-center justify-center overflow-hidden cursor-pointer hover:scale-105 transition'
+      'w-16 h-16 rounded-2xl bg-momo-cream dark:bg-[#191411] border border-momo-blue/15 dark:border-white/10 p-1 shrink-0 flex items-center justify-center overflow-hidden hover:scale-105 transition'
     );
-    const img = createEl('img', 'w-full h-full object-contain');
+    const img = createEl('img', 'w-full h-full object-contain pointer-events-none');
     img.src = p.image;
     img.alt = p.name;
     img.loading = 'lazy';
     thumb.appendChild(img);
   } else {
-    thumb = createEl('div', `w-14 h-14 rounded-full ${p.color} border-2 border-momo-blue/20 shrink-0 shadow-inner cursor-pointer`);
+    thumb = createEl('div', `w-14 h-14 rounded-full ${p.color} border-2 border-momo-blue/20 shrink-0 shadow-inner`);
   }
-  thumb.addEventListener('click', () => openProductDetail(p));
   const badge = createEl('span', 'bg-momo-yellow text-momo-blueDark text-[11px] font-bold px-2.5 py-1 rounded-full', p.badge);
   headerRow.append(thumb, badge);
 
-  const title = createEl('h3', 'font-display font-bold text-lg text-momo-choco dark:text-[#F5EFE6] leading-snug cursor-pointer hover:text-momo-blue dark:hover:text-momo-yellow transition', p.name);
-  title.addEventListener('click', () => openProductDetail(p));
+  const title = createEl('h3', 'font-display font-bold text-lg text-momo-choco dark:text-[#F5EFE6] leading-snug hover:text-momo-blue dark:hover:text-momo-yellow transition', p.name);
   const desc = createEl('p', 'text-xs text-momo-muted dark:text-[#B8ACA3] mt-1 leading-relaxed', p.desc);
   top.append(headerRow, title, desc);
 
