@@ -287,10 +287,32 @@
         <div id="preview-box" class="hidden bg-white dark:bg-[#191411] border-2 border-momo-blue/25 dark:border-white/15 rounded-2xl p-3.5 space-y-2.5 text-xs">
           <div id="preview-title" class="font-bold text-momo-blue dark:text-momo-yellow"></div>
           <pre id="preview-text" class="whitespace-pre-wrap font-mono text-[11px] bg-momo-cream dark:bg-[#231C17] p-2.5 rounded-lg border border-momo-blue/10 dark:border-white/10 max-h-40 overflow-y-auto"></pre>
+          <button id="download-receipt-btn" type="button" class="w-full bg-momo-yellow hover:bg-momo-yellowLight text-momo-blueDark border border-momo-blue/25 font-bold text-xs py-2.5 px-3 rounded-xl transition">
+            Simpan Struk (PNG)
+          </button>
           <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-center bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold py-2 rounded-xl transition">
             Buka Link wa.me Sekarang &rarr;
           </a>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Order Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-[#231C17] w-full max-w-sm rounded-3xl border-2 border-momo-blue dark:border-momo-yellow/70 shadow-2xl p-5 space-y-4">
+      <div class="space-y-1">
+        <h3 class="font-display font-bold text-lg text-momo-blue dark:text-momo-yellow">Konfirmasi Kirim Order?</h3>
+        <p class="text-xs text-momo-muted dark:text-[#B8ACA3]">Pastikan data berikut sudah benar sebelum dikirim ke WhatsApp admin.</p>
+      </div>
+      <div id="confirm-summary" class="bg-momo-cream dark:bg-[#191411] rounded-2xl border border-momo-blue/15 dark:border-white/10 p-3.5 text-xs space-y-1.5"></div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="cancel-confirm-btn" type="button" class="bg-white dark:bg-[#191411] hover:bg-momo-cream dark:hover:bg-[#2A221B] text-momo-choco dark:text-[#F5EFE6] border border-momo-blue/25 dark:border-white/15 font-bold text-xs py-2.5 px-3 rounded-xl transition">
+          Cek Lagi
+        </button>
+        <button id="proceed-confirm-btn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl transition shadow">
+          Ya, Kirim Order
+        </button>
       </div>
     </div>
   </div>

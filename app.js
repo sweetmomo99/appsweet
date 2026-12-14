@@ -336,6 +336,54 @@ Alamat/Catatan: ${address}
 
   const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(message)}`;
 
+  pendingOrder = {
+    name,
+    rawWa,
+    delivery,
+    totalQty,
+    totalPrice,
+    message,
+    waUrl
+  };
+
+  const summaryEl = document.getElementById('confirm-summary');
+  const rows = [
+    ['Pemesan', name],
+    ['No. WA', rawWa],
+    ['Pengiriman', delivery],
+    ['Total Item', `${totalQty} item`],
+    ['Estimasi Total', `${formatRp(totalPrice)} (belum ongkir)`]
+  ];
+  const fragment = document.createDocumentFragment();
+  rows.forEach(([label, value]) => {
+    const row = createEl('div', 'flex justify-between gap-3');
+    row.append(
+      createEl('span', 'text-momo-muted dark:text-[#B8ACA3]', label),
+      createEl('span', 'font-semibold text-right text-momo-choco dark:text-[#F5EFE6]', value)
+    );
+    fragment.appendChild(row);
+  });
+  summaryEl.replaceChildren(fragment);
+
+  const confirmModal = document.getElementById('confirm-modal');
+  confirmModal.classList.remove('hidden');
+  confirmModal.classList.add('flex');
+}
+
+let pendingOrder = null;
+
+function closeConfirmModal() {
+  const confirmModal = document.getElementById('confirm-modal');
+  confirmModal.classList.add('hidden');
+  confirmModal.classList.remove('flex');
+}
+
+function confirmSendOrder() {
+  if (!pendingOrder) return;
+  const { message, waUrl } = pendingOrder;
+  pendingOrder = null;
+  closeConfirmModal();
+
   const previewBox = document.getElementById('preview-box');
   const previewTitle = document.getElementById('preview-title');
   const previewText = document.getElementById('preview-text');
@@ -363,6 +411,133 @@ function toggleTheme() {
   applyTheme(next);
 }
 
+function downloadReceiptPng() {
+  showFormError('');
+  const { totalQty, totalPrice, items } = getCartSummary();
+  if (totalQty === 0) {
+    showFormError('Pilih minimal 1 menu dulu sebelum simpan struk ya!');
+    return;
+  }
+
+  const name = document.getElementById('cust-name').value.trim();
+  const width = 680;
+  const paddingX = 48;
+  const lineHeight = 38;
+  const headerHeight = name ? 200 : 170;
+  const footerHeight = 190;
+  const height = headerHeight + items.length * lineHeight + footerHeight;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+
+  // Outer background
+  ctx.fillStyle = '#FAF7F0';
+  ctx.fillRect(0, 0, width, height);
+
+  // Receipt paper
+  const paperX = 24;
+  const paperW = width - 48;
+  const paperY = 24;
+  const paperH = height - 48;
+
+  ctx.fillStyle = '#FEF6C7';
+  ctx.fillRect(paperX, paperY, paperW, paperH);
+
+  // Scalloped top & bottom edges
+  ctx.fillStyle = '#FAF7F0';
+  for (let x = paperX + 12; x < paperX + paperW; x += 24) {
+    ctx.beginPath();
+    ctx.arc(x, paperY, 8, 0, Math.PI, false);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x, paperY + paperH, 8, Math.PI, Math.PI * 2, false);
+    ctx.fill();
+  }
+
+  // Border
+  ctx.strokeStyle = 'rgba(70, 120, 168, 0.25)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(paperX, paperY, paperW, paperH);
+
+  // Header
+  ctx.fillStyle = '#4678A8';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 30px sans-serif';
+  ctx.fillText('THANKYOU FOR ORDER!', width / 2, paperY + 64);
+
+  ctx.fillStyle = '#6E625B';
+  ctx.font = '18px monospace';
+  ctx.fillText(new Date().toLocaleString('id-ID'), width / 2, paperY + 98);
+
+  if (name) {
+    ctx.fillStyle = '#2E231D';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText(`Pemesan: ${name}`, width / 2, paperY + 130);
+  }
+
+  // Dashed divider helper
+  const drawDashed = (y) => {
+    ctx.save();
+    ctx.setLineDash([8, 6]);
+    ctx.strokeStyle = 'rgba(70, 120, 168, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(paddingX, y);
+    ctx.lineTo(width - paddingX, y);
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  let curY = paperY + (name ? 156 : 126);
+  drawDashed(curY);
+  curY += 38;
+
+  // Items
+  ctx.font = '20px monospace';
+  items.forEach(item => {
+    ctx.fillStyle = '#2E231D';
+    ctx.textAlign = 'left';
+    ctx.fillText(`${item.qty}x ${item.name}`, paddingX, curY);
+
+    ctx.textAlign = 'right';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText(formatRp(item.subtotal), width - paddingX, curY);
+    ctx.font = '20px monospace';
+    curY += lineHeight;
+  });
+
+  drawDashed(curY - 12);
+  curY += 34;
+
+  // Total
+  ctx.fillStyle = '#4678A8';
+  ctx.font = 'bold 24px monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('ESTIMASI TOTAL', paddingX, curY);
+  ctx.textAlign = 'right';
+  ctx.fillText(formatRp(totalPrice), width - paddingX, curY);
+
+  // Note & Brand Footer
+  curY += 42;
+  ctx.fillStyle = '#6E625B';
+  ctx.font = '16px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('*Pembayaran dilakukan setelah order dikonfirmasi oleh admin (belum termasuk ongkir).', width / 2, curY);
+
+  curY += 42;
+  ctx.fillStyle = '#4678A8';
+  ctx.font = 'bold 26px sans-serif';
+  ctx.fillText('sweet momo', width / 2, curY);
+
+  // Trigger download
+  const link = document.createElement('a');
+  link.download = `struk-sweetmomo-${Date.now()}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
 // Event bindings
 document.querySelectorAll('.cat-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -382,6 +557,9 @@ document.getElementById('nav-cart-btn').addEventListener('click', openCheckout);
 document.getElementById('bar-cart-btn').addEventListener('click', openCheckout);
 document.getElementById('close-modal-btn').addEventListener('click', closeCheckout);
 document.getElementById('submit-wa-btn').addEventListener('click', submitOrder);
+document.getElementById('cancel-confirm-btn').addEventListener('click', closeConfirmModal);
+document.getElementById('proceed-confirm-btn').addEventListener('click', confirmSendOrder);
+document.getElementById('download-receipt-btn').addEventListener('click', downloadReceiptPng);
 
 // Initialize
 applyTheme(localStorage.getItem(THEME_KEY) || 'light');
