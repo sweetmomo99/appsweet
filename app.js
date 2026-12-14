@@ -441,8 +441,9 @@ function submitOrder() {
 
   const itemLines = items.map(i => `- ${i.qty}x ${i.name} (${formatRp(i.subtotal)})`).join('\n');
   const message =
-`HALO SWEET MOMO!
-ORDER BARU:
+`HELLO, SWEET FRIENDS!
+YOUR ORDER IS READY TO BE PROCESSED ♡.
+YOUR ORDER :
 ${itemLines}
 
 Estimasi Total: ${formatRp(totalPrice)} (belum ongkir)
